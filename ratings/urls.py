@@ -12,4 +12,5 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('add/', views.add_rating, name='add_rating'),
     path('rating/<int:pk>/', views.rating_detail, name='rating_detail'),
+    path('ratings/add/', views.add_rating, name='add_rating')
 ]

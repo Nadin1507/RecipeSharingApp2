@@ -37,7 +37,7 @@ urlpatterns = [
     path('recipes/', include('recipes.urls')),
     path('categories/', include('categories.urls')),
     path('comments/', include('comments.urls')),
-    path('favorites/', include('favorites.urls')),
+    path('ratings/', include('ratings.urls')),
     path('auth/', include('users.urls')),
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),

@@ -41,7 +41,6 @@ INSTALLED_APPS = [
     'users',
     'comments',
     'categories',
-    'favorites',
     'ratings',
 ]
 

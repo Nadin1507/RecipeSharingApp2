@@ -6,7 +6,37 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from .models import Rating, Recipes
 from .forms import RatingForm
+from django.shortcuts import render
 
+def index(request):
+    return render(request, 'ratings/index.html')
+
+from  django.shortcuts import render
+from django.http import HttpResponse
+
+from django.shortcuts import render, redirect
+from .forms import RatingForm
+
+def add_rating(request):
+    if request.method == 'POST':
+        form = RatingForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('ratings_list')  # Название вашего URL для списка
+    else:
+        form = RatingForm()
+    return render(request, 'ratings/add_rating.html', {'form': form})
+
+
+def rating_detail(request, pk):
+    rating = get_object_or_404(Rating, pk=pk)
+    return render(request, 'ratings/rating_detail.html', {'rating': rating})
+
+def add_rating(request):
+    if request.method == 'POST':
+        rating = request.POST.get('rating')
+        return HttpResponse(f'Оценка {rating} успешно добавлена!')
+    return render(request, 'ratings/add_rating.html')
 # Просмотр всех оценок текущего пользователя
 @login_required
 def rating_list(request):

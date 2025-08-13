@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Рейтинги</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            margin: 30px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+            margin-bottom: 30px;
+        }
+
+        .rating-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rating-item {
+            background: #fff;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: background 0.3s;
+        }
+
+        .rating-item:hover {
+            background: #f1f1f1;
+        }
+
+        a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        a:hover {
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <h1>Список рейтингов</h1>
+    <ul class="rating-list">
+        {% for rating in ratings %}
+            <li class="rating-item">
+                <a href="{% url 'rating_detail' rating.pk %}">
+                    Рейтинг {{ rating.pk }}: {{ rating.name }} - {{ rating.value }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Рейтинги отсутствуют.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'add_rating' %}">Добавить новый рейтинг</a>
+</body>
+</html>

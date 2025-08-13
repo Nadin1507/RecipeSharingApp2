@@ -2,12 +2,64 @@
 <html>
 <head>
     <title>Рецепты</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fafafa;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #ff6347;
+            margin-top: 40px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            background-color: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #ddd;
+            margin: 40px 0;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Можно добавить дополнительные стили для изображений или контейнеров */
+    </style>
 </head>
 <body>
     <h1>Список рецептов</h1>
     {% for recipe in recipes %}
         <h2>{{ recipe.title }}</h2>
-        <p>{{ recipe.description }}</p>
+        <p><strong>Описание:</strong> {{ recipe.description }}</p>
+        <p><strong>Ингредиенты:</strong> {{ recipe.ingredients }}</p>
+        <p><strong>Инструкции:</strong> {{ recipe.instructions }}</p>
+        <p><strong>Автор:</strong> {{ recipe.author}}</p>
+        {% if recipe.image %}
+        <img src="{{ recipe.image }}" alt="Изображение рецепта" style="max-width: 100%; height: auto; border-radius: 8px;">
+    {% else %}
+        <p>Нет изображения</p>
+    {% endif %}
+        <hr>
+
+        <p><strong>Изображение:</strong> {{ recipe.image }}</p>
         <hr>
     {% endfor %}
 </body>
